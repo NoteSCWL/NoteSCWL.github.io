@@ -28,9 +28,7 @@
 body {
     background: var(--background);
     color: var(--text);
-
     font-family: 'DM Sans', sans-serif;
-
     line-height: 1.6;
 }
 
@@ -93,7 +91,6 @@ a {
 
 .hero {
     min-height: 570px;
-
     padding: 120px 12%;
 
     display: flex;
@@ -118,12 +115,9 @@ a {
 
 .hero h1 {
     font-family: 'Space Grotesk', sans-serif;
-
     font-size: clamp(42px, 6vw, 76px);
     line-height: 1.12;
-
     letter-spacing: -3px;
-
     margin: 25px 0;
 }
 
@@ -181,7 +175,6 @@ a {
     position: absolute;
     right: 12%;
     top: 50%;
-
     transform: translateY(-50%);
 
     width: 250px;
@@ -194,7 +187,6 @@ a {
 
 .decoration-circle {
     position: absolute;
-
     width: 230px;
     height: 230px;
 
@@ -261,12 +253,12 @@ a {
 
 
 /* ==============================
-   PROJECT CARDS
+   PROJECT & RESOURCE CARDS
 ============================== */
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -275,6 +267,8 @@ a {
 
     min-height: 250px;
     padding: 30px;
+
+    display: block;
 
     background: var(--surface);
     border: 1px solid var(--border);
@@ -332,6 +326,40 @@ a {
 
 
 /* ==============================
+   RESOURCES SECTION
+============================== */
+
+.resources {
+    border-top: 1px solid var(--border);
+}
+
+.resources .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.resources .project-card {
+    min-height: 270px;
+}
+
+.resources .project-card:hover {
+    border-color: var(--pink);
+}
+
+.resources .project-category {
+    color: var(--pink);
+}
+
+.resources .project-icon {
+    background: #e9a9d01a;
+    color: var(--pink);
+}
+
+.resources .project-arrow {
+    color: var(--pink);
+}
+
+
+/* ==============================
    ABOUT SECTION
 ============================== */
 
@@ -379,10 +407,8 @@ a {
 
 .status-dot {
     display: inline-block;
-
     width: 7px;
     height: 7px;
-
     background: #91d9a8;
     border-radius: 50%;
 }
@@ -394,7 +420,6 @@ a {
 
 .footer {
     padding: 30px 9%;
-
     border-top: 1px solid var(--border);
 
     display: flex;
@@ -428,6 +453,10 @@ a {
         padding: 80px 8%;
     }
 
+    .resources .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
 }
 
 @media (max-width: 600px) {
@@ -456,7 +485,8 @@ a {
         font-size: 43px;
     }
 
-    .project-grid {
+    .project-grid,
+    .resources .project-grid {
         grid-template-columns: 1fr;
     }
 
@@ -479,7 +509,9 @@ a {
 }
 
 
-/* SCROLL REVEAL */
+/* ==============================
+   SCROLL REVEAL
+============================== */
 
 .reveal {
     opacity: 0;
