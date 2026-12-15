@@ -91,11 +91,12 @@ a {
 
 .hero {
     min-height: 570px;
-    padding: 120px 12%;
+    padding: 100px 10%;
 
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
     align-items: center;
-    justify-content: space-between;
+    gap: 50px;
 
     position: relative;
     overflow: hidden;
@@ -103,6 +104,7 @@ a {
 
 .hero-content {
     max-width: 650px;
+    min-width: 0;
     z-index: 1;
     position: relative;
 }
@@ -116,7 +118,7 @@ a {
 
 .hero h1 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(42px, 6vw, 76px);
+    font-size: clamp(42px, 5vw, 76px);
     line-height: 1.12;
     letter-spacing: -3px;
     margin: 25px 0;
@@ -137,6 +139,11 @@ a {
     gap: 14px;
     margin-top: 35px;
 }
+
+
+/* ==============================
+   HERO BUTTONS
+============================== */
 
 .primary-button,
 .secondary-button {
@@ -169,30 +176,27 @@ a {
 
 
 /* ==============================
-   HERO DECORATION / PROFILE IMAGE
+   PROFILE IMAGE
 ============================== */
 
 .hero-decoration {
-    position: absolute;
-    right: 12%;
-    top: 50%;
-    transform: translateY(-50%);
+    position: relative;
 
-    width: 320px;
-    height: 320px;
+    width: 100%;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    z-index: 0;
+    z-index: 1;
 }
 
 .profile-image {
     display: block;
 
-    width: 320px;
-    height: 320px;
+    width: min(100%, 320px);
+    aspect-ratio: 1 / 1;
+    height: auto;
 
     object-fit: cover;
     object-position: center;
@@ -424,18 +428,12 @@ a {
 
     .hero {
         padding: 100px 8%;
-    }
-
-    .hero-decoration {
-        right: 5%;
-        width: 250px;
-        height: 250px;
-        opacity: 0.25;
+        grid-template-columns: minmax(0, 1.3fr) minmax(180px, 0.7fr);
+        gap: 25px;
     }
 
     .profile-image {
-        width: 250px;
-        height: 250px;
+        width: 220px;
     }
 
     .section {
@@ -469,7 +467,10 @@ a {
 
     .hero {
         min-height: 500px;
-        padding: 80px 8%;
+        padding: 70px 8%;
+
+        grid-template-columns: 1fr;
+        gap: 35px;
     }
 
     .hero h1 {
@@ -477,15 +478,11 @@ a {
     }
 
     .hero-decoration {
-        width: 150px;
-        height: 150px;
-        right: 5%;
-        opacity: 0.18;
+        justify-content: flex-start;
     }
 
     .profile-image {
-        width: 150px;
-        height: 150px;
+        width: 170px;
     }
 
     .project-grid,
